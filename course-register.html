@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Đăng ký khóa học - Trung tâm Tiếng Trung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <!-- ==============================
+         NAVBAR
+    =============================== -->
+
+    <header class="public-navbar">
+
+        <div class="public-nav-container">
+
+
+            <!-- LOGO -->
+
+            <a href="home.html" class="public-logo">
+
+                <span>中</span>
+
+                <div>
+
+                    <strong>
+                        TRUNG TÂM TIẾNG TRUNG
+                    </strong>
+
+                    <small>
+                        Học tiếng Trung hiệu quả
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <!-- MENU -->
+
+            <nav class="public-nav-menu">
+
+                <a href="home.html">
+                    Trang chủ
+                </a>
+
+                <a href="home.html#about">
+                    Giới thiệu
+                </a>
+
+                <a href="home.html#courses">
+                    Khóa học
+                </a>
+
+                <a href="home.html#contact">
+                    Liên hệ
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==============================
+         COURSE REGISTER
+    =============================== -->
+
+    <main class="course-register-container">
+
+        <div class="course-register-box">
+
+
+            <!-- LOGO -->
+
+            <div class="course-register-logo">
+                中
+            </div>
+
+
+            <!-- TITLE -->
+
+            <h1>
+                Đăng ký khóa học
+            </h1>
+
+            <p class="course-register-subtitle">
+                Điền thông tin để đăng ký khóa học
+            </p>
+
+
+
+            <!-- ==============================
+                 COURSE INFORMATION
+            =============================== -->
+
+            <div class="selected-course">
+
+                <span>
+                    Khóa học đã chọn
+                </span>
+
+                <strong>
+                    [Tên khóa học]
+                </strong>
+
+                <div class="selected-course-info">
+
+                    <span>
+                        Học phí
+                    </span>
+
+                    <strong>
+                        [HỌC PHÍ]
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==============================
+                 FORM
+            =============================== -->
+
+            <form action="#" method="post">
+
+
+                <!-- HỌ VÀ TÊN -->
+
+                <div class="course-input-group">
+
+                    <label for="fullname">
+                        Họ và tên
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Nhập họ và tên"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="course-input-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Nhập email"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- SỐ ĐIỆN THOẠI -->
+
+                <div class="course-input-group">
+
+                    <label for="phone">
+                        Số điện thoại
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Nhập số điện thoại"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- CHỌN KHÓA HỌC -->
+
+                <div class="course-input-group">
+
+                    <label for="course">
+                        Khóa học
+                    </label>
+
+                    <select
+                        id="course"
+                        name="course"
+                        required
+                    >
+
+                        <option value="">
+                            -- Chọn khóa học --
+                        </option>
+
+                        <option value="basic">
+                            Tiếng Trung cơ bản
+                        </option>
+
+                        <option value="communication">
+                            Tiếng Trung giao tiếp
+                        </option>
+
+                        <option value="hsk">
+                            Luyện thi HSK
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- LỊCH HỌC -->
+
+                <div class="course-input-group">
+
+                    <label for="schedule">
+                        Lịch học mong muốn
+                    </label>
+
+                    <select
+                        id="schedule"
+                        name="schedule"
+                        required
+                    >
+
+                        <option value="">
+                            -- Chọn lịch học --
+                        </option>
+
+                        <option value="morning">
+                            Buổi sáng
+                        </option>
+
+                        <option value="afternoon">
+                            Buổi chiều
+                        </option>
+
+                        <option value="evening">
+                            Buổi tối
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- GHI CHÚ -->
+
+                <div class="course-input-group">
+
+                    <label for="message">
+                        Ghi chú
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                        placeholder="Nhập thông tin nếu bạn cần ghi chú thêm..."
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="course-register-btn"
+                >
+                    Xác nhận đăng ký
+                </button>
+
+            </form>
+
+
+
+            <!-- BACK -->
+
+            <div class="course-register-back">
+
+                <a href="home.html">
+                    ← Quay lại trang chủ
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer class="public-footer">
+
+        <div class="public-footer-container">
+
+            <div class="public-footer-logo">
+
+                <span>
+                    中
+                </span>
+
+                <div>
+
+                    <strong>
+                        TRUNG TÂM TIẾNG TRUNG
+                    </strong>
+
+                    <small>
+                        Học tiếng Trung hiệu quả
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <p>
+                © 2026 Trung tâm Tiếng Trung
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>
+```

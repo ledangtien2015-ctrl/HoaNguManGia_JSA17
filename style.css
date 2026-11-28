@@ -1,0 +1,3390 @@
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background: #fff;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   HOMEPAGE + HOME
+   NAVBAR
+========================================================= */
+
+.public-navbar {
+    width: 100%;
+    height: 75px;
+
+    background: #fff;
+
+    border-bottom: 1px solid #eee;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.public-nav-container {
+    width: 92%;
+    max-width: 1250px;
+
+    height: 100%;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.public-logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+.public-logo-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c62828;
+    color: #fff;
+
+    border-radius: 10px;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.public-logo-text {
+    display: flex;
+    flex-direction: column;
+
+    line-height: 1.1;
+}
+
+.public-logo-text strong {
+    display: block;
+
+    color: #c62828;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+.public-logo-text small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #777;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   NAV MENU
+========================================================= */
+
+.public-nav-menu {
+    display: flex;
+    align-items: center;
+
+    gap: 30px;
+}
+
+.public-nav-menu a {
+    position: relative;
+
+    color: #555;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 27px 0;
+
+    transition: 0.25s;
+}
+
+.public-nav-menu a:hover {
+    color: #c62828;
+}
+
+.public-nav-menu a.active {
+    color: #c62828;
+}
+
+.public-nav-menu a.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 18px;
+
+    height: 2px;
+
+    background: #c62828;
+}
+
+
+/* =========================================================
+   NAV ACCOUNT
+========================================================= */
+
+.public-account {
+    display: flex;
+    align-items: center;
+}
+
+.public-signup {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 100px;
+
+    padding: 10px 18px;
+
+    background: #c62828;
+    color: #fff;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+.public-signup:hover {
+    background: #a91f1f;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.public-hero {
+    min-height: 600px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff7f7,
+            #ffffff
+        );
+}
+
+.public-hero-container {
+    width: 92%;
+    max-width: 1150px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 70px;
+
+    padding: 80px 0;
+}
+
+.public-hero-content {
+    flex: 1;
+}
+
+.public-hero-tag {
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    color: #c62828;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.public-hero-content h1 {
+    color: #222;
+
+    font-size: 52px;
+    line-height: 1.15;
+
+    margin-bottom: 22px;
+}
+
+.public-hero-content h1 span {
+    display: block;
+
+    color: #c62828;
+}
+
+.public-hero-content p {
+    max-width: 600px;
+
+    color: #777;
+
+    font-size: 16px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   HERO BUTTON
+========================================================= */
+
+.public-hero-buttons {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.public-btn-primary,
+.public-btn-secondary {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 45px;
+
+    padding: 0 22px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+.public-btn-primary {
+    background: #c62828;
+    color: #fff;
+}
+
+.public-btn-primary:hover {
+    background: #a91f1f;
+
+    transform: translateY(-2px);
+}
+
+.public-btn-secondary {
+    border: 1px solid #c62828;
+
+    color: #c62828;
+
+    background: #fff;
+}
+
+.public-btn-secondary:hover {
+    background: #fff5f5;
+}
+
+
+/* =========================================================
+   HERO CARD
+========================================================= */
+
+.public-hero-card {
+    width: 280px;
+    height: 280px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+
+    border: 1px solid #f0dada;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.public-chinese {
+    color: #c62828;
+
+    font-size: 130px;
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+.public-hero-card p {
+    margin-top: 15px;
+
+    color: #999;
+
+    font-size: 18px;
+
+    letter-spacing: 5px;
+}
+
+
+/* =========================================================
+   GENERAL SECTION
+========================================================= */
+
+.public-section {
+    padding: 90px 20px;
+
+    background: #fff;
+}
+
+.public-section-container {
+    width: 92%;
+    max-width: 1150px;
+
+    margin: auto;
+}
+
+.public-section-heading {
+    max-width: 750px;
+
+    margin: 0 auto 50px;
+
+    text-align: center;
+}
+
+.public-section-heading > span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #c62828;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.public-section-heading h2 {
+    margin-bottom: 12px;
+
+    color: #222;
+
+    font-size: 34px;
+}
+
+.public-section-heading p {
+    color: #888;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.public-about {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 55px;
+
+    align-items: center;
+}
+
+.public-about-image {
+    min-height: 300px;
+
+    background: #f8f1f1;
+
+    border: 1px dashed #ddd;
+
+    border-radius: 16px;
+}
+
+.public-about-content h3 {
+    color: #222;
+
+    font-size: 27px;
+
+    margin-bottom: 18px;
+}
+
+.public-about-content p {
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   COURSES
+========================================================= */
+
+.public-courses {
+    background: #fffafa;
+}
+
+.public-course-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.public-course-card {
+    padding: 30px 25px;
+
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.04);
+
+    transition: 0.25s;
+}
+
+.public-course-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #f0caca;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.public-course-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    background: #fff0f0;
+
+    color: #c62828;
+
+    border-radius: 12px;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.public-course-level {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #c62828;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.public-course-card h3 {
+    color: #222;
+
+    font-size: 21px;
+
+    margin-bottom: 10px;
+}
+
+.public-course-card > p {
+    min-height: 50px;
+
+    color: #888;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   COURSE PRICE
+========================================================= */
+
+.course-price {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 0;
+
+    margin-bottom: 15px;
+
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.course-price span {
+    color: #999;
+
+    font-size: 12px;
+}
+
+.course-price strong {
+    color: #c62828;
+
+    font-size: 17px;
+}
+
+.public-course-card > a {
+    display: inline-block;
+
+    color: #c62828;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.public-contact-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.public-contact-card {
+    padding: 28px 22px;
+
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+    transition: 0.25s;
+}
+
+.public-contact-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.public-contact-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 15px;
+
+    background: #fff0f0;
+
+    color: #c62828;
+
+    border-radius: 50%;
+
+    font-size: 21px;
+}
+
+.public-contact-card h3 {
+    color: #222;
+
+    font-size: 17px;
+
+    margin-bottom: 8px;
+}
+
+.public-contact-card p {
+    color: #888;
+
+    font-size: 13px;
+}
+
+.public-contact {
+    padding: 90px 20px;
+
+    background: #fff5f5;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.public-cta {
+    padding: 75px 20px;
+
+    background: #c62828;
+
+    color: #fff;
+
+    text-align: center;
+}
+
+.public-cta-container {
+    width: 92%;
+    max-width: 800px;
+
+    margin: auto;
+}
+
+.public-cta h2 {
+    font-size: 32px;
+
+    margin-bottom: 12px;
+}
+
+.public-cta p {
+    margin-bottom: 25px;
+
+    font-size: 14px;
+}
+
+.public-cta a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 45px;
+
+    padding: 0 25px;
+
+    background: #fff;
+    color: #c62828;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.public-footer {
+    padding: 25px 20px;
+
+    background: #fff;
+
+    border-top: 1px solid #eee;
+}
+
+.public-footer-container {
+    width: 92%;
+    max-width: 1150px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.public-footer-logo {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.public-footer-logo > span {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c62828;
+    color: #fff;
+
+    border-radius: 8px;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.public-footer-logo > div {
+    display: flex;
+    flex-direction: column;
+
+    line-height: 1.1;
+}
+
+.public-footer-logo strong {
+    color: #c62828;
+
+    font-size: 14px;
+}
+
+.public-footer-logo small {
+    color: #888;
+
+    font-size: 8px;
+}
+
+.public-footer-container > p {
+    color: #999;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   LOGIN + SIGNUP + FORGOT
+========================================================= */
+
+.login-container,
+.signup-container,
+.forgot-container,
+.course-register-container {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff5f5,
+            #ffffff
+        );
+}
+
+
+/* =========================================================
+   LOGIN BOX
+========================================================= */
+
+.login-box {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 40px;
+
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   SIGNUP BOX
+========================================================= */
+
+.signup-box {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 40px;
+
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   FORGOT PASSWORD BOX
+========================================================= */
+
+.forgot-box {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 40px;
+
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   LOGIN / SIGNUP / FORGOT LOGO
+========================================================= */
+
+.login-logo,
+.signup-logo,
+.forgot-logo {
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c62828;
+    color: #fff;
+
+    border-radius: 15px;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.login-brand,
+.signup-brand,
+.forgot-brand {
+    text-align: center;
+
+    margin-bottom: 22px;
+}
+
+.login-brand strong,
+.signup-brand strong,
+.forgot-brand strong {
+    display: block;
+
+    color: #c62828;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+}
+
+.login-brand span,
+.signup-brand span,
+.forgot-brand span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #888;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   LOGIN / SIGNUP / FORGOT TITLE
+========================================================= */
+
+.login-box h1,
+.signup-box h1,
+.forgot-box h1 {
+    color: #222;
+
+    text-align: center;
+
+    font-size: 27px;
+
+    margin-bottom: 7px;
+}
+
+.login-subtitle,
+.signup-subtitle,
+.forgot-subtitle {
+    color: #888;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   LOGIN INPUT
+========================================================= */
+
+.login-input-group,
+.signup-input-group,
+.forgot-input-group {
+    margin-bottom: 18px;
+}
+
+.login-input-group label,
+.signup-input-group label,
+.forgot-input-group label {
+    display: block;
+
+    color: #333;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 7px;
+}
+
+.login-input-group input,
+.signup-input-group input,
+.forgot-input-group input {
+    width: 100%;
+    height: 46px;
+
+    padding: 0 14px;
+
+    background: #fff;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #333;
+
+    font-size: 13px;
+
+    transition: 0.25s;
+}
+
+.login-input-group input:focus,
+.signup-input-group input:focus,
+.forgot-input-group input:focus {
+    border-color: #c62828;
+
+    box-shadow:
+        0 0 0 3px rgba(198, 40, 40, 0.08);
+}
+
+.login-input-group input::placeholder,
+.signup-input-group input::placeholder,
+.forgot-input-group input::placeholder {
+    color: #aaa;
+}
+
+
+/* =========================================================
+   LOGIN OPTIONS
+========================================================= */
+
+.login-options {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin: 5px 0 22px;
+
+    font-size: 12px;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: #777;
+}
+
+.login-options input {
+    accent-color: #c62828;
+}
+
+.login-options a {
+    color: #c62828;
+
+    font-weight: 600;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+========================================================= */
+
+.login-btn,
+.signup-btn,
+.forgot-btn {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #c62828;
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.login-btn:hover,
+.signup-btn:hover,
+.forgot-btn:hover {
+    background: #a91f1f;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px rgba(198, 40, 40, 0.18);
+}
+
+
+/* =========================================================
+   SIGNUP TERMS
+========================================================= */
+
+.signup-terms {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 7px;
+
+    margin: 5px 0 20px;
+
+    color: #777;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+}
+
+.signup-terms input {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    accent-color: #c62828;
+}
+
+.signup-terms label {
+    display: block;
+}
+
+.signup-terms a {
+    color: #c62828;
+}
+
+
+/* =========================================================
+   LOGIN / SIGNUP LINKS
+========================================================= */
+
+.login-signup,
+.signup-login {
+    margin-top: 22px;
+
+    text-align: center;
+
+    color: #888;
+
+    font-size: 13px;
+}
+
+.login-signup a,
+.signup-login a {
+    color: #c62828;
+
+    font-weight: 700;
+}
+
+.login-signup a:hover,
+.signup-login a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   FORGOT PASSWORD
+   ĐÚNG CLASS THEO HTML CỦA BRO
+========================================================= */
+
+.forgot-subtitle {
+    color: #888;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    margin-bottom: 28px;
+}
+
+.forgot-input-group {
+    margin-bottom: 20px;
+}
+
+.forgot-input-group label {
+    display: block;
+
+    color: #333;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 7px;
+}
+
+.forgot-input-group input {
+    width: 100%;
+    height: 46px;
+
+    padding: 0 14px;
+
+    background: #fff;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #333;
+
+    font-size: 13px;
+
+    transition: 0.25s;
+}
+
+.forgot-input-group input::placeholder {
+    color: #aaa;
+}
+
+.forgot-input-group input:focus {
+    border-color: #c62828;
+
+    box-shadow:
+        0 0 0 3px rgba(198, 40, 40, 0.08);
+}
+
+
+/* =========================================================
+   FORGOT BUTTON
+========================================================= */
+
+.forgot-btn {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #c62828;
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.forgot-btn:hover {
+    background: #a91f1f;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px rgba(198, 40, 40, 0.18);
+}
+
+
+/* =========================================================
+   FORGOT BACK TO LOGIN
+========================================================= */
+
+.forgot-login {
+    margin-top: 22px;
+
+    text-align: center;
+}
+
+.forgot-login a {
+    color: #c62828;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.2s;
+}
+
+.forgot-login a:hover {
+    color: #a91f1f;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   COURSE REGISTER
+========================================================= */
+
+.course-register-box {
+    width: 100%;
+    max-width: 600px;
+
+    padding: 40px;
+
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.course-register-logo {
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c62828;
+    color: #fff;
+
+    border-radius: 15px;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.course-register-box h1 {
+    color: #222;
+
+    text-align: center;
+
+    font-size: 28px;
+
+    margin-bottom: 7px;
+}
+
+.course-register-subtitle {
+    color: #888;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   SELECTED COURSE
+========================================================= */
+
+.selected-course {
+    padding: 18px 20px;
+
+    margin-bottom: 25px;
+
+    background: #fff5f5;
+
+    border: 1px solid #ffdada;
+
+    border-radius: 12px;
+}
+
+.selected-course > span {
+    display: block;
+
+    color: #999;
+
+    font-size: 11px;
+
+    margin-bottom: 5px;
+}
+
+.selected-course > strong {
+    display: block;
+
+    color: #c62828;
+
+    font-size: 18px;
+}
+
+.selected-course-info {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 12px;
+    margin-top: 12px;
+
+    border-top: 1px solid #f1cccc;
+}
+
+.selected-course-info span {
+    color: #777;
+
+    font-size: 12px;
+}
+
+.selected-course-info strong {
+    color: #c62828;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   COURSE INPUT
+========================================================= */
+
+.course-input-group {
+    margin-bottom: 18px;
+}
+
+.course-input-group label {
+    display: block;
+
+    color: #333;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 7px;
+}
+
+.course-input-group input,
+.course-input-group select,
+.course-input-group textarea {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    background: #fff;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #333;
+
+    font-size: 13px;
+
+    transition: 0.25s;
+}
+
+.course-input-group input,
+.course-input-group select {
+    height: 46px;
+}
+
+.course-input-group textarea {
+    min-height: 105px;
+
+    resize: vertical;
+}
+
+.course-input-group input:focus,
+.course-input-group select:focus,
+.course-input-group textarea:focus {
+    border-color: #c62828;
+
+    box-shadow:
+        0 0 0 3px rgba(198, 40, 40, 0.08);
+}
+
+
+/* =========================================================
+   COURSE BUTTON
+========================================================= */
+
+.course-register-btn {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #c62828;
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.course-register-btn:hover {
+    background: #a91f1f;
+
+    transform: translateY(-1px);
+}
+
+.course-register-back {
+    margin-top: 22px;
+
+    text-align: center;
+}
+
+.course-register-back a {
+    color: #c62828;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .public-nav-menu {
+        gap: 18px;
+    }
+
+    .public-nav-menu a {
+        font-size: 13px;
+    }
+
+    .public-hero-content h1 {
+        font-size: 42px;
+    }
+
+    .public-hero-card {
+        width: 230px;
+        height: 230px;
+    }
+
+    .public-chinese {
+        font-size: 100px;
+    }
+
+    .public-course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .public-about {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .public-navbar {
+        height: auto;
+    }
+
+    .public-nav-container {
+        width: 94%;
+
+        padding: 12px 0;
+
+        flex-wrap: wrap;
+    }
+
+    .public-logo-icon {
+        width: 42px;
+        height: 42px;
+
+        font-size: 22px;
+    }
+
+    .public-logo-text strong {
+        font-size: 16px;
+    }
+
+    .public-logo-text small {
+        font-size: 8px;
+    }
+
+    .public-nav-menu {
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+
+        gap: 18px;
+
+        overflow-x: auto;
+    }
+
+    .public-nav-menu a {
+        padding: 8px 0;
+
+        font-size: 12px;
+
+        white-space: nowrap;
+    }
+
+    .public-nav-menu a.active::after {
+        bottom: 0;
+    }
+
+    .public-account {
+        margin-left: auto;
+    }
+
+    .public-signup {
+        min-width: auto;
+
+        padding: 8px 13px;
+
+        font-size: 11px;
+    }
+
+
+    /* HERO */
+
+    .public-hero-container {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 60px 0;
+    }
+
+    .public-hero-content h1 {
+        font-size: 35px;
+    }
+
+    .public-hero-content p {
+        font-size: 14px;
+    }
+
+    .public-hero-buttons {
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+
+    .public-hero-card {
+        width: 210px;
+        height: 210px;
+    }
+
+    .public-chinese {
+        font-size: 85px;
+    }
+
+
+    /* SECTION */
+
+    .public-section {
+        padding: 65px 15px;
+    }
+
+    .public-section-heading {
+        margin-bottom: 35px;
+    }
+
+    .public-section-heading h2 {
+        font-size: 27px;
+    }
+
+
+    /* COURSE */
+
+    .public-course-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* CONTACT */
+
+    .public-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* FOOTER */
+
+    .public-footer-container {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+
+    /* LOGIN */
+
+    .login-box,
+    .signup-box,
+    .forgot-box,
+    .course-register-box {
+        padding: 30px 22px;
+    }
+
+    .login-container,
+    .signup-container,
+    .forgot-container,
+    .course-register-container {
+        padding: 35px 15px;
+    }
+
+    .forgot-logo {
+        width: 55px;
+        height: 55px;
+
+        font-size: 27px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .public-logo-text strong {
+        font-size: 14px;
+    }
+
+    .public-logo-text small {
+        font-size: 7px;
+    }
+
+    .public-hero-content h1 {
+        font-size: 30px;
+    }
+
+    .public-hero-buttons {
+        flex-direction: column;
+    }
+
+    .public-btn-primary,
+    .public-btn-secondary {
+        width: 100%;
+    }
+
+    .login-box,
+    .signup-box,
+    .forgot-box,
+    .course-register-box {
+        padding: 25px 18px;
+    }
+
+    .forgot-box h1 {
+        font-size: 24px;
+    }
+}
+
+/* =========================================================
+   HOMEPAGE - ACCOUNT BUTTONS
+========================================================= */
+
+.public-account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   ĐĂNG NHẬP
+========================================================= */
+
+.public-login {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 105px;
+    height: 42px;
+
+    padding: 0 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #c62828;
+    border-radius: 8px;
+
+    color: #c62828;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+}
+
+.public-login:hover {
+    background: #fff4f4;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   ĐĂNG KÝ
+========================================================= */
+
+.public-signup {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 105px;
+    height: 42px;
+
+    padding: 0 18px;
+
+    background: #c62828;
+
+    border: 1px solid #c62828;
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+}
+
+.public-signup:hover {
+    background: #a91f1f;
+
+    border-color: #a91f1f;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .public-account {
+        gap: 7px;
+    }
+
+    .public-login,
+    .public-signup {
+        min-width: 90px;
+
+        height: 40px;
+
+        padding: 0 13px;
+
+        font-size: 13px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .public-account {
+        width: 100%;
+
+        order: 3;
+
+        justify-content: center;
+
+        padding-top: 5px;
+    }
+
+    .public-login,
+    .public-signup {
+        flex: 1;
+
+        max-width: 150px;
+    }
+}
+/* =========================================================
+   MEDIA PAGE
+========================================================= */
+
+
+/* =========================================================
+   MEDIA HERO
+========================================================= */
+
+.media-hero {
+    padding: 90px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff5f5,
+            #ffffff
+        );
+
+    text-align: center;
+}
+
+.media-hero-container {
+    width: 92%;
+    max-width: 900px;
+
+    margin: auto;
+}
+
+.media-hero-tag {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #c62828;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.media-hero h1 {
+    margin-bottom: 15px;
+
+    color: #222;
+
+    font-size: 52px;
+    font-weight: 800;
+}
+
+.media-hero p {
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #777;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   MEDIA CONTAINER
+========================================================= */
+
+.media-section {
+    padding: 80px 20px;
+
+    background: #ffffff;
+}
+
+.media-container {
+    width: 92%;
+    max-width: 1150px;
+
+    margin: auto;
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.media-heading {
+    margin-bottom: 42px;
+
+    text-align: center;
+}
+
+.media-heading > span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #c62828;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.media-heading h2 {
+    margin-bottom: 10px;
+
+    color: #222;
+
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.media-heading p {
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #888;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   TIKTOK CARD
+========================================================= */
+
+.media-tiktok-card {
+    max-width: 900px;
+
+    margin: auto;
+    padding: 42px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+
+    background: #fff;
+
+    border: 1px solid #eeeeee;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.07);
+}
+
+.media-tiktok-icon {
+    width: 110px;
+    height: 110px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #111;
+
+    border-radius: 24px;
+
+    color: #fff;
+
+    font-size: 55px;
+    font-weight: 800;
+}
+
+.media-tiktok-content {
+    flex: 1;
+}
+
+.media-label {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #c62828;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.media-tiktok-content h3 {
+    margin-bottom: 10px;
+
+    color: #222;
+
+    font-size: 25px;
+}
+
+.media-tiktok-content p {
+    margin-bottom: 22px;
+
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+.media-tiktok-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 145px;
+    height: 44px;
+
+    padding: 0 20px;
+
+    background: #c62828;
+
+    border-radius: 8px;
+
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+.media-tiktok-btn:hover {
+    background: #a91f1f;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   CONTENT SECTION
+========================================================= */
+
+.media-content-section {
+    background: #fafafa;
+}
+
+
+/* =========================================================
+   MEDIA GRID
+========================================================= */
+
+.media-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* =========================================================
+   MEDIA CARD
+========================================================= */
+
+.media-card {
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #eeeeee;
+
+    border-radius: 16px;
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+.media-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   MEDIA CARD IMAGE
+========================================================= */
+
+.media-card-image {
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1f1,
+            #ffe7e7
+        );
+
+    color: #c62828;
+
+    font-size: 65px;
+    font-weight: 800;
+}
+
+.media-card-body {
+    padding: 25px;
+}
+
+.media-card-category {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #c62828;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.media-card-body h3 {
+    margin-bottom: 10px;
+
+    color: #222;
+
+    font-size: 19px;
+}
+
+.media-card-body p {
+    color: #888;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   SOCIAL MEDIA
+========================================================= */
+
+.media-social {
+    padding: 80px 20px;
+
+    background: #ffffff;
+}
+
+.media-social-grid {
+    max-width: 950px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.media-social-card {
+    min-height: 105px;
+
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 17px;
+
+    background: #ffffff;
+
+    border: 1px solid #eeeeee;
+
+    border-radius: 14px;
+
+    color: #222;
+
+    transition: 0.25s;
+}
+
+.media-social-card:hover {
+    border-color: #c62828;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.07);
+}
+
+.media-social-icon {
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c62828;
+
+    border-radius: 12px;
+
+    color: #fff;
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.media-social-card div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.media-social-card strong {
+    color: #222;
+
+    font-size: 15px;
+}
+
+.media-social-card small {
+    color: #999;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.media-cta {
+    padding: 85px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #c62828,
+            #9f1f1f
+        );
+
+    color: #ffffff;
+
+    text-align: center;
+}
+
+.media-cta .media-container {
+    max-width: 800px;
+}
+
+.media-cta h2 {
+    margin-bottom: 12px;
+
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.media-cta p {
+    margin-bottom: 28px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 15px;
+}
+
+.media-cta-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.media-cta-primary,
+.media-cta-secondary {
+    min-width: 145px;
+    height: 45px;
+
+    padding: 0 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+.media-cta-primary {
+    background: #ffffff;
+
+    color: #c62828;
+}
+
+.media-cta-primary:hover {
+    background: #f5f5f5;
+
+    transform: translateY(-2px);
+}
+
+.media-cta-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    color: #ffffff;
+}
+
+.media-cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .media-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .media-social-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .media-tiktok-card {
+        padding: 32px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .media-hero {
+        padding: 65px 20px;
+    }
+
+    .media-hero h1 {
+        font-size: 40px;
+    }
+
+    .media-section,
+    .media-social {
+        padding: 60px 20px;
+    }
+
+    .media-heading h2 {
+        font-size: 27px;
+    }
+
+    .media-tiktok-card {
+        padding: 28px 22px;
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .media-tiktok-icon {
+        width: 85px;
+        height: 85px;
+
+        border-radius: 19px;
+
+        font-size: 42px;
+    }
+
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .media-social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .media-cta {
+        padding: 65px 20px;
+    }
+
+    .media-cta h2 {
+        font-size: 27px;
+    }
+
+    .media-cta-buttons {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .media-cta-primary,
+    .media-cta-secondary {
+        width: 100%;
+        max-width: 260px;
+    }
+}
+
+
+@media (max-width: 430px) {
+
+    .media-hero h1 {
+        font-size: 34px;
+    }
+
+    .media-tiktok-content h3 {
+        font-size: 21px;
+    }
+
+    .media-card-image {
+        height: 160px;
+
+        font-size: 55px;
+    }
+}
+    
+/* =========================================================
+   MEDIA PAGE - LOGGED IN
+========================================================= */
+
+
+/* =========================================================
+   ACCOUNT
+========================================================= */
+
+.public-account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+
+/* HỒ SƠ */
+
+.public-login {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 105px;
+    height: 42px;
+
+    padding: 0 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #c62828;
+    border-radius: 8px;
+
+    color: #c62828;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.25s;
+}
+
+.public-login:hover {
+    background: #fff4f4;
+
+    transform: translateY(-1px);
+}
+
+
+/* ĐĂNG XUẤT */
+
+.public-signup {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 105px;
+    height: 42px;
+
+    padding: 0 18px;
+
+    background: #c62828;
+
+    border: 1px solid #c62828;
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.25s;
+}
+
+.public-signup:hover {
+    background: #a91f1f;
+
+    border-color: #a91f1f;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   MEDIA HERO
+========================================================= */
+
+.media-hero {
+    padding: 90px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff5f5,
+            #ffffff
+        );
+
+    text-align: center;
+}
+
+.media-hero-container {
+    width: 92%;
+    max-width: 900px;
+
+    margin: auto;
+}
+
+.media-hero-tag {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #c62828;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.media-hero h1 {
+    margin: 0 0 15px;
+
+    color: #222;
+
+    font-size: 52px;
+    font-weight: 800;
+}
+
+.media-hero p {
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #777;
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.media-section {
+    padding: 80px 20px;
+
+    background: #ffffff;
+}
+
+.media-container {
+    width: 92%;
+    max-width: 1150px;
+
+    margin: auto;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.media-heading {
+    margin-bottom: 42px;
+
+    text-align: center;
+}
+
+.media-heading > span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #c62828;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.media-heading h2 {
+    margin: 0 0 10px;
+
+    color: #222;
+
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.media-heading p {
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #888;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   TIKTOK
+========================================================= */
+
+.media-tiktok-card {
+    max-width: 900px;
+
+    margin: auto;
+    padding: 42px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+
+    background: #ffffff;
+
+    border: 1px solid #eeeeee;
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.07);
+}
+
+.media-tiktok-icon {
+    width: 110px;
+    height: 110px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #111111;
+
+    border-radius: 24px;
+
+    color: #ffffff;
+
+    font-size: 55px;
+    font-weight: 800;
+}
+
+.media-tiktok-content {
+    flex: 1;
+}
+
+.media-label {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #c62828;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.media-tiktok-content h3 {
+    margin: 0 0 10px;
+
+    color: #222;
+
+    font-size: 25px;
+}
+
+.media-tiktok-content p {
+    margin: 0 0 22px;
+
+    color: #777;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.media-tiktok-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 145px;
+    height: 44px;
+
+    padding: 0 20px;
+
+    background: #c62828;
+
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.25s;
+}
+
+.media-tiktok-btn:hover {
+    background: #a91f1f;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.media-content-section {
+    background: #fafafa;
+}
+
+
+/* =========================================================
+   MEDIA GRID
+========================================================= */
+
+.media-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* =========================================================
+   MEDIA CARD
+========================================================= */
+
+.media-card {
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #eeeeee;
+    border-radius: 16px;
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+.media-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.media-card-image {
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1f1,
+            #ffe7e7
+        );
+
+    color: #c62828;
+
+    font-size: 65px;
+    font-weight: 800;
+}
+
+.media-card-body {
+    padding: 25px;
+}
+
+.media-card-category {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #c62828;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.media-card-body h3 {
+    margin: 0 0 10px;
+
+    color: #222;
+
+    font-size: 19px;
+}
+
+.media-card-body p {
+    margin: 0;
+
+    color: #888;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   SOCIAL MEDIA
+========================================================= */
+
+.media-social {
+    padding: 80px 20px;
+
+    background: #ffffff;
+}
+
+.media-social-grid {
+    max-width: 950px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.media-social-card {
+    min-height: 105px;
+
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 17px;
+
+    background: #ffffff;
+
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+
+    color: #222222;
+
+    text-decoration: none;
+
+    transition: 0.25s;
+}
+
+.media-social-card:hover {
+    border-color: #c62828;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.07);
+}
+
+.media-social-icon {
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c62828;
+
+    border-radius: 12px;
+
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.media-social-card div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.media-social-card strong {
+    color: #222;
+
+    font-size: 15px;
+}
+
+.media-social-card small {
+    color: #999;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.media-cta {
+    padding: 85px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #c62828,
+            #9f1f1f
+        );
+
+    color: #ffffff;
+
+    text-align: center;
+}
+
+.media-cta .media-container {
+    max-width: 800px;
+}
+
+.media-cta h2 {
+    margin: 0 0 12px;
+
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.media-cta p {
+    margin: 0 0 28px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 15px;
+}
+
+.media-cta-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.media-cta-primary,
+.media-cta-secondary {
+    min-width: 145px;
+    height: 45px;
+
+    padding: 0 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.25s;
+}
+
+.media-cta-primary {
+    background: #ffffff;
+
+    color: #c62828;
+}
+
+.media-cta-primary:hover {
+    background: #f5f5f5;
+
+    transform: translateY(-2px);
+}
+
+.media-cta-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    color: #ffffff;
+}
+
+.media-cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .media-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .media-social-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .media-tiktok-card {
+        padding: 32px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .media-hero {
+        padding: 65px 20px;
+    }
+
+    .media-hero h1 {
+        font-size: 40px;
+    }
+
+    .media-section,
+    .media-social {
+        padding: 60px 20px;
+    }
+
+    .media-heading h2 {
+        font-size: 27px;
+    }
+
+    .media-tiktok-card {
+        padding: 28px 22px;
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .media-tiktok-icon {
+        width: 85px;
+        height: 85px;
+
+        border-radius: 19px;
+
+        font-size: 42px;
+    }
+
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .media-social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .media-cta {
+        padding: 65px 20px;
+    }
+
+    .media-cta h2 {
+        font-size: 27px;
+    }
+
+    .media-cta-buttons {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .media-cta-primary,
+    .media-cta-secondary {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .public-account {
+        gap: 7px;
+    }
+
+    .public-login,
+    .public-signup {
+        min-width: 90px;
+
+        height: 40px;
+
+        padding: 0 13px;
+
+        font-size: 13px;
+    }
+}
+
+
+@media (max-width: 430px) {
+
+    .media-hero h1 {
+        font-size: 34px;
+    }
+
+    .media-tiktok-content h3 {
+        font-size: 21px;
+    }
+
+    .media-card-image {
+        height: 160px;
+
+        font-size: 55px;
+    }
+}
+
+
+
+body, input, select, textarea, button {
+  font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+}
+
+.public-about-image {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  background: #f7f0ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.public-about-image::before {
+  content: "中";
+  font-size: 120px;
+  font-weight: 700;
+  color: #e8d5d3;
+}
+
+.public-about-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-card-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.media-card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.media-card:hover .media-card-image img {
+  transform: scale(1.06);
+}
+
+.seal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.seal {
+  width: 150px;
+  height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255,255,255,.18), transparent 40%),
+    #c62828;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 5px #c62828,
+    inset 0 0 0 8px rgba(255,255,255,.85),
+    0 14px 28px rgba(198,40,40,.28);
+  transform: rotate(-4deg);
+  transition: transform .4s;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1.05;
+}
+
+.seal-card:hover .seal {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.seal-pinyin {
+  margin-top: 22px;
+  font-size: 20px;
+  letter-spacing: 4px;
+  color: #c62828;
+}
+
+.seal-name {
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #222;
+}
+
+.seal-sub {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #888;
+}
