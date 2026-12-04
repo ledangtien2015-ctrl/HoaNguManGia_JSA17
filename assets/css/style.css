@@ -3388,3 +3388,140 @@ body, input, select, textarea, button {
   letter-spacing: 2px;
   color: #888;
 }
+
+/* Navigation and narrow screens */
+#about, #courses, #contact {
+    scroll-margin-top: 90px;
+}
+
+.public-nav-container > *,
+.public-hero-content,
+.public-about > *,
+.public-course-card,
+.public-contact-card,
+.media-card,
+.media-social-card {
+    min-width: 0;
+}
+
+@media (max-width: 1050px) {
+    .public-navbar {
+        height: auto;
+    }
+
+    .public-nav-container {
+        flex-wrap: wrap;
+        padding: 12px 0;
+        column-gap: 16px;
+        row-gap: 8px;
+    }
+
+    .public-nav-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+    }
+
+    .public-nav-menu a {
+        padding: 7px 0;
+        white-space: nowrap;
+    }
+
+    .public-nav-menu a.active::after {
+        bottom: 1px;
+    }
+
+    .public-account {
+        order: 2;
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    #about, #courses, #contact {
+        scroll-margin-top: 190px;
+    }
+
+    .public-nav-container {
+        width: calc(100% - 32px);
+    }
+
+    .public-nav-menu {
+        overflow: visible;
+        gap: 4px 18px;
+    }
+
+    .public-account {
+        width: 100%;
+        margin-left: 0;
+        padding-top: 0;
+    }
+
+    .public-hero {
+        min-height: 0;
+    }
+
+    .public-hero-container {
+        width: calc(100% - 32px);
+        gap: 30px;
+        padding: 48px 0;
+    }
+
+    .public-section-container,
+    .public-cta-container,
+    .public-footer-container,
+    .media-container {
+        width: 100%;
+    }
+
+    .public-about {
+        gap: 28px;
+    }
+
+    .public-about-image {
+        min-height: 220px;
+    }
+
+    .public-footer-container {
+        gap: 12px;
+    }
+
+    .media-tiktok-card,
+    .media-social-card {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 430px) {
+    .public-logo {
+        margin: 0 auto;
+    }
+
+    .public-logo-text strong {
+        white-space: normal;
+    }
+
+    .public-nav-menu {
+        gap: 2px 14px;
+    }
+
+    .public-hero-content h1 {
+        font-size: clamp(27px, 8vw, 35px);
+    }
+
+    .public-course-card,
+    .public-contact-card {
+        padding: 22px 18px;
+    }
+
+    .selected-course-info,
+    .login-options {
+        flex-wrap: wrap;
+    }
+
+    .media-hero h1 {
+        font-size: clamp(27px, 8vw, 34px);
+    }
+}
