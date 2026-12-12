@@ -491,221 +491,177 @@
 
     </footer>
 
+    <!-- =====================================================
+         CHATBOX TƯ VẤN HOA NGỮ MẪN GIA
+    ====================================================== -->
+    <button
+        id="cn-chat-btn"
+        type="button"
+        aria-label="Mở hộp thoại tư vấn"
+        aria-expanded="false"
+        aria-controls="cn-chat-box"
+    >
+        中
+    </button>
+
+    <aside id="cn-chat-box" role="dialog" aria-label="Tư vấn Hoa Ngữ Mẫn Gia">
+        <div class="cn-chat-header">
+            <div class="cn-chat-title">
+                <strong>Hoa Ngữ Mẫn Gia</strong>
+                <small>Hỗ trợ tư vấn khóa học</small>
+            </div>
+            <button
+                id="cn-close-btn"
+                class="cn-close-btn"
+                type="button"
+                aria-label="Đóng hộp thoại tư vấn"
+            >
+                &times;
+            </button>
+        </div>
+
+        <div class="cn-chat-body" id="cn-chat-body">
+            <div class="cn-msg bot">
+                Nǐ hǎo! Chào mừng bạn đến với <b>Hoa Ngữ Mẫn Gia</b>. Bạn đang quan tâm đến khóa học hay thông tin nào ạ?
+            </div>
+        </div>
+
+        <div class="cn-quick-replies" id="cn-quick-replies">
+            <button type="button" class="cn-quick-btn" data-query="Tiếng Trung cơ bản">Cơ bản</button>
+            <button type="button" class="cn-quick-btn" data-query="Tiếng Trung giao tiếp">Giao tiếp</button>
+            <button type="button" class="cn-quick-btn" data-query="Luyện thi HSK">Luyện thi HSK</button>
+            <button type="button" class="cn-quick-btn" data-query="Địa chỉ & liên hệ">Liên hệ</button>
+        </div>
+
+        <form class="cn-chat-footer" id="cn-chat-form">
+            <input
+                type="text"
+                id="cn-chat-input"
+                placeholder="Nhập câu hỏi của bạn..."
+                autocomplete="off"
+            >
+            <button id="cn-send-btn" type="submit">Gửi</button>
+        </form>
+    </aside>
 
     <script src="../../assets/js/nav-active.js" defer></script>
+    <script>
+        (() => {
+            const API_URL = 'http://localhost:3000/api/chat';
+
+            const chatBtn = document.getElementById('cn-chat-btn');
+            const closeBtn = document.getElementById('cn-close-btn');
+            const chatBox = document.getElementById('cn-chat-box');
+            const chatBody = document.getElementById('cn-chat-body');
+            const chatForm = document.getElementById('cn-chat-form');
+            const chatInput = document.getElementById('cn-chat-input');
+            const sendBtn = document.getElementById('cn-send-btn');
+            const quickReplies = document.getElementById('cn-quick-replies');
+
+            if (!chatBtn || !closeBtn || !chatBox || !chatBody || !chatForm || !chatInput || !sendBtn) return;
+
+            let isLoading = false;
+            const chatHistory = [];
+
+            const setChatOpen = (open) => {
+                chatBox.classList.toggle('is-open', open);
+                chatBtn.setAttribute('aria-expanded', String(open));
+                if (open) {
+                    chatInput.focus();
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }
+            };
+
+            const formatBotText = (rawText) => {
+                const escaped = rawText
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+                return escaped
+                    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+                    .replace(/\n/g, '<br>');
+            };
+
+            const appendMessage = (content, sender, isBotFormatted = false) => {
+                const div = document.createElement('div');
+                div.className = `cn-msg ${sender}`;
+                if (isBotFormatted) {
+                    div.innerHTML = formatBotText(content);
+                } else {
+                    div.textContent = content;
+                }
+                chatBody.appendChild(div);
+                chatBody.scrollTop = chatBody.scrollHeight;
+                return div;
+            };
+
+            const setLoadingState = (loading) => {
+                isLoading = loading;
+                sendBtn.disabled = loading;
+                sendBtn.textContent = loading ? '...' : 'Gửi';
+            };
+
+            const submitQuery = async (text) => {
+                const trimmed = text.trim();
+                if (!trimmed || isLoading) return;
+
+                appendMessage(trimmed, 'user', false);
+                chatHistory.push({ role: 'user', text: trimmed });
+                chatInput.value = '';
+
+                setLoadingState(true);
+                const typingBubble = appendMessage('Đang soạn câu trả lời...', 'bot', false);
+
+                try {
+                    const res = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ history: chatHistory })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || 'API Error');
+
+                    typingBubble.innerHTML = formatBotText(data.reply);
+                    chatHistory.push({ role: 'model', text: data.reply });
+                } catch (err) {
+                    typingBubble.innerHTML = formatBotText(
+                        'Hiện không kết nối được tới trợ lý AI. Bạn vui lòng gọi trực tiếp **0972382987** hoặc email **hoanguman@gmail.edu.vn** nhé!'
+                    );
+                } finally {
+                    setLoadingState(false);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                    chatInput.focus();
+                }
+            };
+
+            chatBtn.addEventListener('click', () => {
+                const isOpen = chatBox.classList.contains('is-open');
+                setChatOpen(!isOpen);
+            });
+
+            closeBtn.addEventListener('click', () => setChatOpen(false));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && chatBox.classList.contains('is-open')) {
+                    setChatOpen(false);
+                }
+            });
+
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitQuery(chatInput.value);
+            });
+
+            quickReplies?.addEventListener('click', (e) => {
+                const btn = e.target.closest('.cn-quick-btn');
+                if (!btn) return;
+                setChatOpen(true);
+                submitQuery(btn.dataset.query || btn.textContent || '');
+            });
+        })();
+    </script>
+
 </body>
-<!-- BẮT ĐẦU CODE CHATBOX TƯ VẤN TIẾNG TRUNG -->
-<style>
-  /* Nút mở chat ở góc phải màn hình */
-  #cn-chat-btn {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 60px;
-    height: 60px;
-    background-color: #d32f2f;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 26px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    z-index: 9999;
-    transition: transform 0.2s;
-  }
-  #cn-chat-btn:hover { transform: scale(1.08); }
-
-  /* Khung cửa sổ chat */
-  #cn-chat-box {
-    display: none;
-    position: fixed;
-    bottom: 95px;
-    right: 25px;
-    width: 340px;
-    height: 450px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
-    flex-direction: column;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
-    z-index: 9999;
-    border: 1px solid #eee;
-  }
-
-  /* Phần đầu khung chat */
-  .cn-chat-header {
-    background: #d32f2f;
-    color: white;
-    padding: 15px;
-    font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .cn-chat-header span { font-size: 15px; }
-  .cn-close-btn { cursor: pointer; font-size: 20px; }
-
-  /* Khu vực hiển thị tin nhắn */
-  .cn-chat-body {
-    flex: 1;
-    padding: 15px;
-    overflow-y: auto;
-    background: #f9f9f9;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .msg {
-    max-width: 80%;
-    padding: 10px 14px;
-    border-radius: 15px;
-    font-size: 14px;
-    line-height: 1.4;
-  }
-  .msg.bot {
-    background: #ffffff;
-    color: #333;
-    align-self: flex-start;
-    border: 1px solid #e0e0e0;
-    border-bottom-left-radius: 2px;
-  }
-  .msg.user {
-    background: #d32f2f;
-    color: white;
-    align-self: flex-end;
-    border-bottom-right-radius: 2px;
-  }
-
-  /* Các nút gợi ý câu hỏi nhanh */
-  .cn-quick-replies {
-    padding: 8px 10px;
-    background: #fff;
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    border-top: 1px solid #eee;
-  }
-  .cn-quick-btn {
-    background: #ffebee;
-    color: #d32f2f;
-    border: 1px solid #ffcdd2;
-    border-radius: 15px;
-    padding: 5px 10px;
-    font-size: 12px;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .cn-quick-btn:hover { background: #ffcdd2; }
-
-  /* Ô nhập tin nhắn */
-  .cn-chat-footer {
-    display: flex;
-    border-top: 1px solid #eee;
-    padding: 10px;
-    background: #fff;
-  }
-  #cn-chat-input {
-    flex: 1;
-    border: none;
-    outline: none;
-    font-size: 14px;
-    padding: 5px;
-  }
-  #cn-send-btn {
-    background: #d32f2f;
-    color: white;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-  }
-</style>
-
-<!-- Nút bấm mở chat -->
-<button id="cn-chat-btn" onclick="toggleChat()">💬</button>
-
-<!-- Cửa sổ chat -->
-<div id="cn-chat-box">
-  <div class="cn-chat-header">
-    <span>🐼 Tư vấn Tiếng Trung 24/7</span>
-    <span class="cn-close-btn" onclick="toggleChat()">×</span>
-  </div>
-  
-  <div class="cn-chat-body" id="cn-chat-body">
-    <div class="msg bot">Nǐ hǎo! 👋 Chào mừng bạn đến với Trung tâm Tiếng Trung. Bạn đang quan tâm đến khóa học nào ạ?</div>
-  </div>
-
-  <!-- Gợi ý chọn nhanh -->
-  <div class="cn-quick-replies">
-    <button class="cn-quick-btn" onclick="sendQuick('Khóa cho người mới bắt đầu')">Người mới bắt đầu</button>
-    <button class="cn-quick-btn" onclick="sendQuick('Luyện thi HSK')">Luyện thi HSK</button>
-    <button class="cn-quick-btn" onclick="sendQuick('Học phí & Lịch học')">Học phí & Lịch học</button>
-  </div>
-
-  <div class="cn-chat-footer">
-    <input type="text" id="cn-chat-input" placeholder="Nhập câu hỏi của bạn..." onkeypress="handleEnter(event)">
-    <button id="cn-send-btn" onclick="sendMessage()">Gửi</button>
-  </div>
-</div>
-
-<script>
-  const chatBox = document.getElementById('cn-chat-box');
-  const chatBody = document.getElementById('cn-chat-body');
-  const chatInput = document.getElementById('cn-chat-input');
-
-  function toggleChat() {
-    chatBox.style.display = chatBox.style.display === 'flex' ? 'none' : 'flex';
-  }
-
-  function appendMessage(text, sender) {
-    const div = document.createElement('div');
-    div.className = `msg ${sender}`;
-    div.innerHTML = text;
-    chatBody.appendChild(div);
-    chatBody.scrollTop = chatBody.scrollHeight;
-  }
-
-  // Kịch bản trả lời tự động (Bạn có thể sửa nội dung tại đây)
-  function getBotReply(input) {
-    const text = input.toLowerCase();
-    if (text.includes('mới') || text.includes('cơ bản')) {
-      return 'Khóa <b>Tiếng Trung Sơ Cấp (HSK 1-2)</b> dành cho người chưa biết gì kéo dài 3 tháng, học phát âm chuẩn và giao tiếp cơ bản. Bạn muốn học Online hay Offline ạ?';
-    } else if (text.includes('hsk')) {
-      return 'Trung tâm có các lớp luyện thi từ <b>HSK 3 đến HSK 6</b>, cam kết đầu ra bằng văn bản. Bạn đang nhắm tới mục tiêu HSK mấy để mình gửi lộ trình nhé?';
-    } else if (text.includes('học phí') || text.includes('giá') || text.includes('lịch')) {
-      return 'Học phí hiện tại chỉ từ <b>1.200.000đ/tháng</b> (đang ưu đãi giảm 20% cho học viên đăng ký trong tuần này). Lịch học linh hoạt tối 2-4-6 hoặc 3-5-7.';
-    } else if (text.includes('địa chỉ') || text.includes('ở đâu')) {
-      return 'Cơ sở chính của trung tâm nằm tại Quận 1, TP.HCM và có lớp tương tác trực tiếp qua Zoom cho học viên ở xa ạ.';
-    } else {
-      return 'Cảm ơn bạn đã quan tâm! Bạn có thể để lại <b>Số điện thoại</b> tại đây, thầy/cô tư vấn sẽ gọi hỗ trợ xếp lớp học thử miễn phí cho bạn ngay nhé! 😊';
-    }
-  }
-
-  function sendMessage() {
-    const text = chatInput.value.trim();
-    if (!text) return;
-    appendMessage(text, 'user');
-    chatInput.value = '';
-
-    setTimeout(() => {
-      const reply = getBotReply(text);
-      appendMessage(reply, 'bot');
-    }, 500);
-  }
-
-  function sendQuick(text) {
-    chatInput.value = text;
-    sendMessage();
-  }
-
-  function handleEnter(e) {
-    if (e.key === 'Enter') sendMessage();
-  }
-</script>
-<!-- KẾT THÚC CODE CHATBOX -->
-
 
 </html>
-

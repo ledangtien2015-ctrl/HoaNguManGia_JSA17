@@ -3525,3 +3525,216 @@ body, input, select, textarea, button {
         font-size: clamp(27px, 8vw, 34px);
     }
 }
+
+/* =========================================================
+   CHATBOX TƯ VẤN (HOMEPAGE)
+========================================================= */
+
+#cn-chat-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
+    background: #c62828;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(198, 40, 40, 0.32);
+    z-index: 9999;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#cn-chat-btn:hover {
+    background: #a91f1f;
+    transform: scale(1.06);
+}
+
+#cn-chat-box {
+    display: none;
+    position: fixed;
+    bottom: 94px;
+    right: 24px;
+    width: 350px;
+    max-width: calc(100vw - 32px);
+    height: 460px;
+    max-height: calc(100vh - 120px);
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.16);
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    border: 1px solid #eee;
+}
+
+#cn-chat-box.is-open {
+    display: flex;
+}
+
+.cn-chat-header {
+    background: #c62828;
+    color: #fff;
+    padding: 14px 16px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.cn-chat-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.cn-chat-title strong {
+    font-size: 14px;
+}
+
+.cn-chat-title small {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.cn-close-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 22px;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.cn-close-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.cn-chat-body {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cn-msg {
+    max-width: 82%;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.cn-msg.bot {
+    background: #fff;
+    color: #222;
+    align-self: flex-start;
+    border: 1px solid #e6e6e6;
+    border-bottom-left-radius: 4px;
+}
+
+.cn-msg.user {
+    background: #c62828;
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.cn-quick-replies {
+    padding: 8px 12px;
+    background: #fff;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-top: 1px solid #eee;
+}
+
+.cn-quick-btn {
+    background: #fff5f5;
+    color: #c62828;
+    border: 1px solid #f2c8c8;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.cn-quick-btn:hover {
+    background: #ffe5e5;
+}
+
+.cn-chat-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #eee;
+    padding: 10px 12px;
+    background: #fff;
+}
+
+#cn-chat-input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13.5px;
+    padding: 0 11px;
+    color: #222;
+}
+
+#cn-chat-input:focus {
+    border-color: #c62828;
+}
+
+#cn-send-btn {
+    background: #c62828;
+    color: #fff;
+    border: none;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+
+#cn-send-btn:hover {
+    background: #a91f1f;
+}
+
+@media (max-width: 650px) {
+    #cn-chat-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+
+    #cn-chat-box {
+        bottom: 78px;
+        right: 16px;
+        height: 420px;
+    }
+}
