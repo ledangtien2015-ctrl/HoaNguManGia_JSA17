@@ -1,9 +1,8 @@
 const express = require('express');
-const cors = require('cors');
+const path = require('path');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
 app.use(express.json());
 
 const SYSTEM_PROMPT = `
@@ -21,58 +20,87 @@ Quy tắc trả lời:
 
 app.post('/api/chat', async (req, res) => {
     try {
-        const { history = [] } = req.body;
+        const { history = [] } = req.body || {};
 
-        if (!Array.isArray(history) || history.length === 0) {
+        if (!Array.isArray(history) || history.length === 0 ||
+            history.some((item) => !item || !['user', 'model'].includes(item.role) ||
+                typeof item.text !== 'string' || !item.text.trim()) ||
+            history.at(-1).role !== 'user') {
             return res.status(400).json({ error: 'Thiếu nội dung tin nhắn.' });
         }
 
-        if (!process.env.GEMINI_API_KEY) {
-            return res.status(500).json({ error: 'Chưa có GEMINI_API_KEY trong file .env.' });
+        const apiKey = process.env.GEMINI_API_KEY?.trim();
+        if (!apiKey) {
+            return res.status(503).json({ error: 'Máy chủ chưa được cấu hình GEMINI_API_KEY.' });
         }
 
         const contents = history.slice(-12).map((item) => ({
-            role: item.role === 'model' ? 'model' : 'user',
-            parts: [{ text: String(item.text || '') }]
+            role: item.role,
+            parts: [{ text: item.text }]
         }));
 
         const response = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+            `https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'}:generateContent`,
             {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+                signal: AbortSignal.timeout(20000),
                 body: JSON.stringify({
                     system_instruction: {
                         parts: [{ text: SYSTEM_PROMPT }]
                     },
                     contents,
                     generationConfig: {
-                        temperature: 0.7,
                         maxOutputTokens: 350
                     }
                 })
             }
         );
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
-            console.error('Gemini API Error:', data);
-            return res.status(502).json({ error: 'Lỗi gọi Gemini API.' });
+            console.error('Gemini API Error:', response.status, data?.error?.status || 'UNKNOWN');
+            const invalidKey = response.status === 400 &&
+                /API key not valid|API_KEY_INVALID/i.test(data?.error?.message || '');
+            const error = invalidKey
+                ? 'GEMINI_API_KEY không hợp lệ. Hãy kiểm tra lại key trong .env.'
+                : response.status === 429
+                ? 'Gemini đang hết hạn mức sử dụng. Vui lòng thử lại sau.'
+                : [401, 403].includes(response.status)
+                    ? 'Gemini từ chối API key hoặc quyền truy cập của dự án.'
+                    : response.status === 404
+                        ? 'Model Gemini hiện không khả dụng cho API key này.'
+                        : response.status === 400
+                            ? 'Yêu cầu gửi tới Gemini không hợp lệ. Vui lòng kiểm tra cấu hình model.'
+                        : 'Gemini tạm thời không phản hồi. Vui lòng thử lại sau.';
+            return res.status(502).json({ error });
         }
 
-        const reply =
-            data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-            'Xin lỗi, hiện mình chưa trả lời được câu này. Bạn gọi 0972382987 để được hỗ trợ nhé!';
+        const reply = data?.candidates?.[0]?.content?.parts
+            ?.filter((part) => typeof part.text === 'string')
+            .map((part) => part.text).join('').trim();
+
+        if (!reply) {
+            return res.status(502).json({ error: 'Gemini chưa tạo được câu trả lời. Vui lòng thử lại.' });
+        }
 
         return res.json({ reply });
     } catch (error) {
-        console.error('Server Error:', error);
-        return res.status(500).json({ error: 'Lỗi server nội bộ.' });
+        console.error('Chat request failed:', error.name, error.message);
+        return res.status(502).json({ error: error.name === 'TimeoutError'
+            ? 'Gemini phản hồi quá lâu. Vui lòng thử lại.'
+            : 'Không kết nối được tới Gemini. Vui lòng thử lại sau.' });
     }
 });
 
+app.use(express.static(path.join(__dirname)));
+
 const port = process.env.PORT || 3000;
-app.listen(port, () => {
-    console.log(`Server chạy tại http://localhost:${port}`);
-});
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`Mở trang tại http://localhost:${port}`);
+    });
+}
+
+module.exports = app;

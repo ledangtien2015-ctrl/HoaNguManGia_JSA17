@@ -7,8 +7,10 @@
 
     <title>Hoa Ngữ Mẫn Gia - Trung tâm Tiếng Trung</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 
@@ -64,10 +66,8 @@
                 <a href="#contact">
                     Liên hệ
                 </a>
-                
-                 <a
-                    href="media.html"
-                >
+
+                <a href="media.html">
                     Media
                 </a>
 
@@ -186,35 +186,33 @@
                 </div>
 
 
-               <div class="public-about-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1758685734622-3e0a002b2f53?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-                        alt="Lớp học tại Hoa Ngữ Mẫn Gia"
-                        onerror="this.remove()"
-                ></div>
+                <div class="public-about-image">
+                    <img src="https://images.unsplash.com/photo-1758685734622-3e0a002b2f53?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                        alt="Lớp học tại Hoa Ngữ Mẫn Gia" onerror="this.remove()">
+                </div>
 
 
-                    <div class="public-about-content">
+                <div class="public-about-content">
 
-                        <h3>
-                            Học để sử dụng, không chỉ để nhớ
-                        </h3>
+                    <h3>
+                        Học để sử dụng, không chỉ để nhớ
+                    </h3>
 
-                        <p>
-                            Trung tâm hướng đến việc giúp học viên
-                            xây dựng nền tảng tiếng Trung vững chắc
-                            và có thể áp dụng kiến thức vào thực tế.
-                        </p>
+                    <p>
+                        Trung tâm hướng đến việc giúp học viên
+                        xây dựng nền tảng tiếng Trung vững chắc
+                        và có thể áp dụng kiến thức vào thực tế.
+                    </p>
 
-                        <p>
-                            Nội dung học tập được thiết kế theo từng
-                            trình độ, giúp người học dễ dàng theo dõi
-                            và cải thiện khả năng của mình.
-                        </p>
-
-                    </div>
+                    <p>
+                        Nội dung học tập được thiết kế theo từng
+                        trình độ, giúp người học dễ dàng theo dõi
+                        và cải thiện khả năng của mình.
+                    </p>
 
                 </div>
+
+            </div>
 
             </div>
 
@@ -494,13 +492,8 @@
     <!-- =====================================================
          CHATBOX TƯ VẤN HOA NGỮ MẪN GIA
     ====================================================== -->
-    <button
-        id="cn-chat-btn"
-        type="button"
-        aria-label="Mở hộp thoại tư vấn"
-        aria-expanded="false"
-        aria-controls="cn-chat-box"
-    >
+    <button id="cn-chat-btn" type="button" aria-label="Mở hộp thoại tư vấn" aria-expanded="false"
+        aria-controls="cn-chat-box">
         中
     </button>
 
@@ -510,19 +503,15 @@
                 <strong>Hoa Ngữ Mẫn Gia</strong>
                 <small>Hỗ trợ tư vấn khóa học</small>
             </div>
-            <button
-                id="cn-close-btn"
-                class="cn-close-btn"
-                type="button"
-                aria-label="Đóng hộp thoại tư vấn"
-            >
+            <button id="cn-close-btn" class="cn-close-btn" type="button" aria-label="Đóng hộp thoại tư vấn">
                 &times;
             </button>
         </div>
 
         <div class="cn-chat-body" id="cn-chat-body">
             <div class="cn-msg bot">
-                Nǐ hǎo! Chào mừng bạn đến với <b>Hoa Ngữ Mẫn Gia</b>. Bạn đang quan tâm đến khóa học hay thông tin nào ạ?
+                Nǐ hǎo! Chào mừng bạn đến với <b>Hoa Ngữ Mẫn Gia</b>. Bạn đang quan tâm đến khóa học hay thông tin nào
+                ạ?
             </div>
         </div>
 
@@ -534,12 +523,7 @@
         </div>
 
         <form class="cn-chat-footer" id="cn-chat-form">
-            <input
-                type="text"
-                id="cn-chat-input"
-                placeholder="Nhập câu hỏi của bạn..."
-                autocomplete="off"
-            >
+            <input type="text" id="cn-chat-input" placeholder="Nhập câu hỏi của bạn..." autocomplete="off">
             <button id="cn-send-btn" type="submit">Gửi</button>
         </form>
     </aside>
@@ -547,7 +531,7 @@
     <script src="../../assets/js/nav-active.js" defer></script>
     <script>
         (() => {
-            const API_URL = 'http://localhost:3000/api/chat';
+            const API_URL = '/api/chat';
 
             const chatBtn = document.getElementById('cn-chat-btn');
             const closeBtn = document.getElementById('cn-close-btn');
@@ -619,14 +603,21 @@
                         body: JSON.stringify({ history: chatHistory })
                     });
 
-                    const data = await res.json();
-                    if (!res.ok) throw new Error(data.error || 'API Error');
+                    const data = await res.json().catch(() => {
+                        throw new Error('Máy chủ chatbot chưa hoạt động. Hãy mở website bằng npm start.');
+                    });
+                    if (!res.ok) throw new Error(data.error || 'Trợ lý AI hiện không phản hồi.');
+
+                    if (typeof data.reply !== 'string' || !data.reply.trim()) {
+                        throw new Error('Trợ lý AI chưa tạo được câu trả lời.');
+                    }
 
                     typingBubble.innerHTML = formatBotText(data.reply);
                     chatHistory.push({ role: 'model', text: data.reply });
                 } catch (err) {
+                    chatHistory.pop();
                     typingBubble.innerHTML = formatBotText(
-                        'Hiện không kết nối được tới trợ lý AI. Bạn vui lòng gọi trực tiếp **0972382987** hoặc email **hoanguman@gmail.edu.vn** nhé!'
+                        `${err instanceof TypeError ? 'Không kết nối được tới máy chủ. Vui lòng tải lại trang và thử lại.' : err.message} Bạn cũng có thể gọi **0972382987** để được hỗ trợ.`
                     );
                 } finally {
                     setLoadingState(false);
