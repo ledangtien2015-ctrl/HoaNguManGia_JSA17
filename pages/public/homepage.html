@@ -604,7 +604,7 @@
                     });
 
                     const data = await res.json().catch(() => {
-                        throw new Error('Máy chủ chatbot chưa hoạt động. Hãy mở website bằng npm start.');
+                        throw new Error('API chatbot chưa hoạt động trên máy chủ. Vui lòng kiểm tra bản triển khai.');
                     });
                     if (!res.ok) throw new Error(data.error || 'Trợ lý AI hiện không phản hồi.');
 
